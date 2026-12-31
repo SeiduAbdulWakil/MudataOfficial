@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUDATA OFFICIAL | Admin Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fa;color:#172033}
+.sidebar{position:fixed;left:0;top:0;width:250px;height:100vh;background:#111827;color:white;padding:25px 15px;overflow-y:auto}
+.logo{font-size:23px;font-weight:bold;color:#22c55e;margin:0 10px 35px}
+.logo small{display:block;font-size:11px;color:#aaa;margin-top:6px}
+.menu-title{font-size:11px;color:#8b96a8;margin:20px 12px 10px}
+.nav button{display:block;width:100%;padding:14px 12px;border:0;background:none;color:#cbd5e1;text-align:left;border-radius:8px;margin:3px 0;cursor:pointer;font-size:14px}
+.nav button:hover,.nav button.active{background:#1f3541;color:#4ade80}
+.main{margin-left:250px;padding:25px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+.topbar h1{font-size:25px}
+.admin{background:white;padding:12px 18px;border-radius:10px;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:25px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #00000008}
+.card p{color:#64748b;font-size:13px;margin-bottom:12px}
+.card h2{font-size:25px}
+.green{color:#16a34a}
+.section{display:none}
+.section.active{display:block}
+.panel{background:white;padding:22px;border-radius:12px;margin-bottom:20px;overflow-x:auto}
+.panel h2{margin-bottom:20px;font-size:19px}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #eee;font-size:13px}
+th{color:#64748b;background:#f8fafc}
+button.action,.primary{background:#16a34a;color:white;padding:11px 16px;border:0;border-radius:7px;cursor:pointer}
+input,select{padding:12px;border:1px solid #dbe1e8;border-radius:7px;width:100%;margin:8px 0 15px}
+label{font-size:13px;font-weight:bold}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.status{color:#16a34a;font-weight:bold}
+.empty{text-align:center;color:#64748b;padding:25px}
+.menu-toggle{display:none;background:#111827;color:white;border:0;padding:10px;border-radius:6px}
+.notice{padding:13px;background:#fff7ed;border-radius:8px;color:#9a3412;font-size:13px;margin-bottom:18px}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.sidebar{transform:translateX(-100%);z-index:5;transition:.2s}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;padding:17px}
+.menu-toggle{display:block}
+.topbar h1{font-size:19px}
+.cards{gap:10px}
+.card{padding:15px}
+.card h2{font-size:20px}
+.form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+<div class="logo">MUDATA OFFICIAL<small>ADMIN CONTROL PANEL</small></div>
+<div class="menu-title">MAIN MENU</div>
+<div class="nav">
+<button class="active" onclick="showPage('dashboard',this)">▦ Dashboard</button>
+<button onclick="showPage('orders',this)">▤ Orders</button>
+<button onclick="showPage('bundles',this)">◈ Data Bundles</button>
+<button onclick="showPage('agents',this)">♙ Agents</button>
+<button onclick="showPage('customers',this)">♧ Customers</button>
+<button onclick="showPage('payments',this)">₵ Payments</button>
+<button onclick="showPage('transactions',this)">↔ Transactions</button>
+</div>
+<div class="menu-title">MANAGEMENT</div>
+<div class="nav">
+<button onclick="showPage('settings',this)">⚙ Settings</button>
+</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:12px">
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+<h1 id="pageTitle">Dashboard</h1>
+</div>
+<div class="admin">Administrator</div>
+</header>
+
+<section id="dashboard" class="section active">
+<div class="notice">Welcome to MUDATA OFFICIAL. Your business management centre.</div>
+<div class="cards">
+<div class="card"><p>Total Sales</p><h2 class="green" id="sales">GH₵0.00</h2></div>
+<div class="card"><p>Total Orders</p><h2 id="orderCount">0</h2></div>
+<div class="card"><p>Total Agents</p><h2 id="agentCount">0</h2></div>
+<div class="card"><p>Total Customers</p><h2 id="customerCount">0</h2></div>
+</div>
+<div class="panel">
+<h2>Recent Orders</h2>
+<table><thead><tr><th>Customer</th><th>Network</th><th>Bundle</th><th>Amount</th><th>Status</th></tr></thead>
+<tbody id="recentOrders"><tr><td colspan="5" class="empty">No orders available yet.</td></tr></tbody></table>
+</div>
+</section>
+
+<section id="orders" class="section">
+<div class="panel"><h2>All Orders</h2>
+<table><thead><tr><th>Customer</th><th>Phone</th><th>Network</th><th>Bundle</th><th>Amount</th><th>Status</th></tr></thead>
+<tbody id="ordersTable"><tr><td colspan="6" class="empty">No orders available.</td></tr></tbody></table></div>
+</section>
+
+<section id="bundles" class="section">
+<div class="panel">
+<h2>Add Data Bundle</h2>
+<div class="form-grid">
+<div><label>Network</label><select id="network"><option>MTN</option><option>Telecel</option><option>AT</option></select></div>
+<div><label>Bundle Size</label><input id="size" placeholder="e.g. 5GB"></div>
+<div><label>Price (GH₵)</label><input id="price" type="number" min="0" placeholder="e.g. 25"></div>
+<div><label>Agent Price (GH₵)</label><input id="agentPrice" type="number" min="0" placeholder="e.g. 22"></div>
+</div>
+<button class="primary" onclick="addBundle()">Add Bundle</button>
+</div>
+<div class="panel"><h2>Available Bundles</h2>
+<table><thead><tr><th>Network</th><th>Size</th><th>Customer Price</th><th>Agent Price</th><th>Action</th></tr></thead>
+<tbody id="bundleTable"><tr><td colspan="5" class="empty">No bundles added.</td></tr></tbody></table>
+</div>
+</section>
+
+<section id="agents" class="section">
+<div class="panel"><h2>Agent Management</h2>
+<div class="form-grid">
+<div><label>Agent Name</label><input id="agentName" placeholder="Full name"></div>
+<div><label>Phone Number</label><input id="agentPhone" placeholder="Phone number"></div>
+</div>
+<button class="primary" onclick="addAgent()">Add Agent</button>
+</div>
+<div class="panel"><h2>Registered Agents</h2>
+<table><thead><tr><th>Name</th><th>Phone</th><th>Status</th></tr></thead><tbody id="agentTable"><tr><td colspan="3" class="empty">No agents registered.</td></tr></tbody></table>
+</div>
+</section>
+
+<section id="customers" class="section">
+<div class="panel"><h2>Customer Management</h2>
+<div class="form-grid">
+<div><label>Customer Name</label><input id="customerName" placeholder="Full name"></div>
+<div><label>Phone Number</label><input id="customerPhone" placeholder="Phone number"></div>
+</div>
+<button class="primary" onclick="addCustomer()">Add Customer</button>
+</div>
+<div class="panel"><h2>Customers</h2>
+<table><thead><tr><th>Name</th><th>Phone</th></tr></thead><tbody id="customerTable"><tr><td colspan="2" class="empty">No customers registered.</td></tr></tbody></table>
+</div>
+</section>
+
+<section id="payments" class="section">
+<div class="panel"><h2>Payment Overview</h2>
+<p>Payment records will appear here when a payment gateway is connected.</p>
+<div class="notice">Live Mobile Money payment verification is not yet connected.</div>
+</div>
+</section>
+
+<section id="transactions" class="section">
+<div class="panel"><h2>Transaction History</h2>
+<p>Transactions will appear here as the platform processes orders and payments.</p>
+</div>
+</section>
+
+<section id="settings" class="section">
+<div class="panel"><h2>Business Settings</h2>
+<label>Business Name</label><input value="MUDATA OFFICIAL" id="businessName">
+<label>Customer Support Phone</label><input placeholder="Enter support number" id="supportPhone">
+<button class="primary" onclick="saveSettings()">Save Settings</button>
+<p id="settingsMessage"></p>
+</div>
+<div class="notice">Important: This is currently a front-end demonstration. Real authentication, secure databases, payment processing and data delivery must be integrated before public business use.</div>
+</section>
+
+</main>
+
+<script>
+let bundles=JSON.parse(localStorage.getItem('mudataBundles')||'[]');
+let agents=JSON.parse(localStorage.getItem('mudataAgents')||'[]');
+let customers=JSON.parse(localStorage.getItem('mudataCustomers')||'[]');
+
+function save(){
+localStorage.setItem('mudataBundles',JSON.stringify(bundles));
+localStorage.setItem('mudataAgents',JSON.stringify(agents));
+localStorage.setItem('mudataCustomers',JSON.stringify(customers));
+}
+function showPage(id,button){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.getElementById('pageTitle').textContent=button.textContent.trim();
+document.getElementById('sidebar').classList.remove('open');
+}
+function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
+function addBundle(){
+let n=document.getElementById('network').value;
+let s=document.getElementById('size').value.trim();
+let p=Number(document.getElementById('price').value);
+let a=Number(document.getElementById('agentPrice').value);
+if(!s||!Number.isFinite(p)||p<=0||!Number.isFinite(a)||a<0){alert('Enter valid bundle details.');return}
+if(a>p){alert('Agent price should not exceed customer price.');return}
+bundles.push({network:n,size:s,price:p,agentPrice:a});
+save();render();
+document.getElementById('size').value='';
+document.getElementById('price').value='';
+document.getElementById('agentPrice').value='';
+}
+function addAgent(){
+let name=document.getElementById('agentName').value.trim();
+let phone=document.getElementById('agentPhone').value.trim();
+if(!name||!phone){alert('Enter agent name and phone.');return}
+agents.push({name,phone});
+save();render();
+document.getElementById('agentName').value='';
+document.getElementById('agentPhone').value='';
+}
+function addCustomer(){
+let name=document.getElementById('customerName').value.trim();
+let phone=document.getElementById('customerPhone').value.trim();
+if(!name||!phone){alert('Enter customer name and phone.');return}
+customers.push({name,phone});
+save();render();
+document.getElementById('customerName').value='';
+document.getElementById('customerPhone').value='';
+}
+function saveSettings(){
+localStorage.setItem('mudataBusinessName',document.getElementById('businessName').value);
+localStorage.setItem('mudataSupportPhone',document.getElementById('supportPhone').value);
+document.getElementById('settingsMessage').textContent='Settings saved on this device.';
+}
+function render(){
+document.getElementById('agentCount').textContent=agents.length;
+document.getElementById('customerCount').textContent=customers.length;
+document.getElementById('bundleTable').innerHTML=bundles.length?bundles.map((b,i)=>`<tr><td>${escapeHTML(b.network)}</td><td>${escapeHTML(b.size)}</td><td>GH₵${b.price.toFixed(2)}</td><td>GH₵${b.agentPrice.toFixed(2)}</td><td><button class="action" onclick="deleteBundle(${i})">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No bundles added.</td></tr>';
+document.getElementById('agentTable').innerHTML=agents.length?agents.map(a=>`<tr><td>${escapeHTML(a.name)}</td><td>${escapeHTML(a.phone)}</td><td class="status">Registered</td></tr>`).join(''):'<tr><td colspan="3" class="empty">No agents registered.</td></tr>';
+document.getElementById('customerTable').innerHTML=customers.length?customers.map(c=>`<tr><td>${escapeHTML(c.name)}</td><td>${escapeHTML(c.phone)}</td></tr>`).join(''):'<tr><td colspan="2" class="empty">No customers registered.</td></tr>';
+}
+function deleteBundle(i){
+if(confirm('Delete this bundle?')){bundles.splice(i,1);save();render()}
+}
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+render();
+</script>
+</body>
+</html>
