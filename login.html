@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Mutadata Official</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#071b35,#087b61);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+.container{
+background:white;
+width:100%;
+max-width:420px;
+padding:35px 28px;
+border-radius:16px;
+box-shadow:0 10px 35px #0004;
+}
+.logo{
+text-align:center;
+font-size:27px;
+font-weight:bold;
+color:#087b61;
+margin-bottom:10px;
+}
+.subtitle{text-align:center;color:#68768a;margin-bottom:30px}
+label{display:block;margin-bottom:8px;font-weight:bold;font-size:14px}
+input{
+width:100%;
+padding:14px;
+border:1px solid #d8dee8;
+border-radius:8px;
+margin-bottom:20px;
+font-size:15px;
+}
+input:focus{outline:2px solid #087b61}
+button{
+width:100%;
+padding:14px;
+background:#087b61;
+color:white;
+border:0;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{background:#065b49}
+.message{margin-top:15px;text-align:center;color:#b42318;font-size:14px}
+.back{text-align:center;margin-top:25px}
+a{color:#087b61;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">MUTADATA GH</div>
+<p class="subtitle">Welcome back! Sign in to continue.</p>
+
+<form id="loginForm">
+<label for="email">Email Address</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+
+<label for="password">Password</label>
+<input type="password" id="password" placeholder="Enter your password" required>
+
+<button type="submit">Login</button>
+<p class="message" id="message"></p>
+</form>
+
+<div class="back">
+<a href="index.html">← Back to Website</a>
+</div>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("message").textContent=
+"Login is not yet activated. Secure authentication will be connected soon.";
+});
+</script>
+</body>
+</html>
