@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mutadata Official | Admin Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+.sidebar{background:#101d36;color:white;width:250px;position:fixed;top:0;bottom:0;padding:25px 18px;overflow-y:auto}
+.brand{font-size:23px;font-weight:bold;color:#20d6a0;margin-bottom:35px}
+.sidebar a{display:block;color:#d7e0ed;text-decoration:none;padding:14px;margin:5px 0;border-radius:8px}
+.sidebar a:hover,.sidebar a.active{background:#1c365b;color:#20d6a0}
+.main{margin-left:250px;padding:28px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:10px}
+header h1{font-size:25px}
+.admin{background:white;padding:12px 17px;border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:25px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #00000008}
+.card p{color:#788398;font-size:13px;margin-bottom:12px}
+.card h2{font-size:25px;color:#122a4d}
+.section{background:white;padding:22px;border-radius:12px;margin-bottom:22px;overflow-x:auto}
+.section h2{margin-bottom:20px;font-size:19px}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #edf0f5;font-size:14px}
+th{color:#68768a;background:#f8fafc}
+.status{background:#e1f8ed;color:#128653;padding:6px 10px;border-radius:20px}
+button{background:#087b61;color:white;border:0;padding:10px 15px;border-radius:7px;cursor:pointer}
+.menu-btn{display:none}
+@media(max-width:900px){
+.sidebar{width:200px}
+.main{margin-left:200px}
+.cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.sidebar{position:relative;width:100%;height:auto;padding:15px}
+.brand{margin-bottom:10px}
+.sidebar a{display:inline-block;padding:9px;font-size:12px}
+.main{margin:0;padding:16px}
+.cards{grid-template-columns:1fr 1fr;gap:10px}
+.card{padding:15px}
+.card h2{font-size:19px}
+header h1{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="brand">MUTADATA GH</div>
+<nav>
+<a class="active" href="#dashboard">Dashboard</a>
+<a href="#orders">Orders</a>
+<a href="#customers">Customers</a>
+<a href="#bundles">Data Bundles</a>
+<a href="#payments">Payments</a>
+<a href="#transactions">Transactions</a>
+<a href="#wallet">Wallet</a>
+<a href="#settings">Settings</a>
+<a href="index.html">Visit Website</a>
+</nav>
+</aside>
+
+<main class="main">
+<header>
+<h1>Admin Dashboard</h1>
+<div class="admin">Administrator</div>
+</header>
+
+<section id="dashboard">
+<div class="cards">
+<div class="card"><p>Total Customers</p><h2>0</h2></div>
+<div class="card"><p>Total Orders</p><h2>0</h2></div>
+<div class="card"><p>Total Revenue</p><h2>GH₵ 0.00</h2></div>
+<div class="card"><p>Pending Orders</p><h2>0</h2></div>
+</div>
+</section>
+
+<section class="section" id="orders">
+<h2>Recent Orders</h2>
+<table>
+<thead><tr><th>Order ID</th><th>Customer</th><th>Bundle</th><th>Amount</th><th>Status</th></tr></thead>
+<tbody><tr><td colspan="5">No orders available yet.</td></tr></tbody>
+</table>
+</section>
+
+<section class="section" id="customers">
+<h2>Customer Management</h2>
+<p>No registered customers yet.</p>
+</section>
+
+<section class="section" id="bundles">
+<h2>Data Bundle Management</h2>
+<table>
+<thead><tr><th>Network</th><th>Bundle</th><th>Price</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>MTN</td><td>1GB</td><td>GH₵ 0.00</td><td><button onclick="alert('Bundle management will be connected to the backend.')">Manage</button></td></tr>
+<tr><td>Telecel</td><td>1GB</td><td>GH₵ 0.00</td><td><button onclick="alert('Bundle management will be connected to the backend.')">Manage</button></td></tr>
+<tr><td>AT</td><td>1GB</td><td>GH₵ 0.00</td><td><button onclick="alert('Bundle management will be connected to the backend.')">Manage</button></td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="section" id="payments">
+<h2>Payment Management</h2>
+<p>Payment records will appear here when payment integration is connected.</p>
+</section>
+
+<section class="section" id="transactions">
+<h2>Transactions</h2>
+<p>No transactions available yet.</p>
+</section>
+
+<section class="section" id="wallet">
+<h2>Wallet Management</h2>
+<p>Customer wallet management will be available after backend integration.</p>
+</section>
+
+<section class="section" id="settings">
+<h2>Platform Settings</h2>
+<p>Welcome to Mutadata Official administration.</p>
+</section>
+
+</main>
+</body>
+</html>
