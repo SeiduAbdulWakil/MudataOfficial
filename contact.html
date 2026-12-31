@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | MUTADATA OFFICIAL</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      color: #172033;
+    }
+    header {
+      background: #071b3a;
+      color: white;
+      padding: 22px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    header h2 { color: #20d6a0; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 7px;
+      font-size: 14px;
+    }
+    .hero {
+      background: #0b2b57;
+      color: white;
+      text-align: center;
+      padding: 55px 20px;
+    }
+    .hero h1 { font-size: 34px; margin-bottom: 12px; }
+    .container {
+      max-width: 1000px;
+      margin: 35px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px #0000000d;
+    }
+    h2 { margin-bottom: 18px; color: #0b2b57; }
+    p { line-height: 1.7; margin-bottom: 12px; }
+    label { display: block; margin: 14px 0 7px; font-weight: bold; }
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd4df;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    button {
+      background: #08a878;
+      color: white;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: bold;
+      margin-top: 18px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .contact-link {
+      display: inline-block;
+      background: #08a878;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 7px;
+      text-decoration: none;
+      margin-top: 12px;
+    }
+    footer {
+      background: #071b3a;
+      color: white;
+      text-align: center;
+      padding: 22px;
+      margin-top: 30px;
+    }
+    @media(max-width: 700px) {
+      .container { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>MUTADATA OFFICIAL</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="bundles.html">Bundles</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Contact Our Support Team</h1>
+  <p>We're here to help you with your data bundle enquiries.</p>
+</section>
+
+<main class="container">
+  <section class="card">
+    <h2>Send Us a Message</h2>
+    <form id="contactForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your full name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" placeholder="Enter your phone number">
+
+      <label for="message">Your Message</label>
+      <textarea id="message" placeholder="How can we help you?" required></textarea>
+
+      <button type="submit">Send Message</button>
+      <p id="notice" role="status"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Get in Touch</h2>
+    <p><strong>Business:</strong> MUTADATA OFFICIAL</p>
+    <p><strong>Location:</strong> Ghana</p>
+    <p><strong>Support:</strong> Customer service</p>
+    <p>For enquiries about data bundles, orders, payments or your account, contact our support team.</p>
+
+    <a class="contact-link" href="https://wa.me/" target="_blank" rel="noopener">
+      WhatsApp Support
+    </a>
+
+    <p style="margin-top:20px;">
+      Please use our official support contact details when they become available.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 MUTADATA OFFICIAL. All Rights Reserved.</p>
+</footer>
+
+<script>
+  document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("notice").textContent =
+      "Thank you! The contact form is a demo and is not connected to customer support yet.";
+  });
+</script>
+
+</body>
+</html>
