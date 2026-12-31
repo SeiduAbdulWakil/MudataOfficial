@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms and Conditions | MUTADATA OFFICIAL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172033;line-height:1.7}
+header{background:#071b3a;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{color:#20d6a0}
+nav a{color:white;text-decoration:none;margin:7px;font-size:14px}
+.hero{background:#0b2b57;color:white;text-align:center;padding:50px 20px}
+.hero h1{font-size:32px;margin-bottom:10px}
+.container{max-width:900px;margin:35px auto;padding:20px}
+.card{background:white;padding:28px;border-radius:12px;box-shadow:0 3px 15px #0000000c}
+h2{color:#0b2b57;margin:25px 0 10px}
+p{margin-bottom:12px}
+ul{padding-left:22px;margin-bottom:15px}
+footer{background:#071b3a;color:white;text-align:center;padding:22px;margin-top:30px}
+@media(max-width:600px){.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>MUTADATA OFFICIAL</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="bundles.html">Bundles</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="login.html">Login</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Terms and Conditions</h1>
+<p>Please read these terms before using our platform.</p>
+</section>
+
+<main class="container">
+<div class="card">
+
+<p><strong>Last updated:</strong> 31 December 2026</p>
+
+<p>These Terms and Conditions explain the rules for using MUTADATA OFFICIAL ("the platform", "we", "our" or "us"). By using the platform, you agree to these terms.</p>
+
+<h2>1. About Our Platform</h2>
+<p>MUTADATA OFFICIAL is a Ghana-focused platform being developed to provide convenient access to mobile data bundles and related services.</p>
+
+<h2>2. Customer Accounts</h2>
+<ul>
+<li>Customers should provide accurate registration information.</li>
+<li>Customers are responsible for keeping their passwords confidential.</li>
+<li>Do not share account passwords or security codes.</li>
+<li>Notify support if you suspect unauthorised account access.</li>
+</ul>
+
+<h2>3. Orders</h2>
+<p>Customers should carefully check their selected network, bundle size and recipient phone number before submitting an order. Order processing will become available once the ordering system is activated.</p>
+
+<h2>4. Payments</h2>
+<p>Only use payment methods officially announced by MUTADATA OFFICIAL. Never disclose your mobile money PIN, password or one-time security code to anyone.</p>
+
+<h2>5. Delivery</h2>
+<p>Delivery times and service availability may depend on network providers and service conditions. We will publish applicable delivery information when our services become operational.</p>
+
+<h2>6. Refunds and Disputes</h2>
+<p>Refund requests and payment disputes will be handled under a published refund policy and applicable Ghanaian law. Customers should retain their transaction references and contact support about any problems.</p>
+
+<h2>7. Acceptable Use</h2>
+<p>Customers must not:</p>
+<ul>
+<li>Use the platform for illegal activities.</li>
+<li>Attempt to access another person's account.</li>
+<li>Interfere with website security or operation.</li>
+<li>Submit false payment confirmations.</li>
+<li>Abuse or misuse platform services.</li>
+</ul>
+
+<h2>8. Service Availability</h2>
+<p>We aim to provide reliable services, but maintenance, technical problems and third-party network interruptions may affect availability.</p>
+
+<h2>9. Privacy</h2>
+<p>Personal information will be handled according to our Privacy Policy and applicable laws.</p>
+
+<h2>10. Changes to These Terms</h2>
+<p>We may update these terms as our services develop. Updated terms will be published on this page.</p>
+
+<h2>11. Applicable Law</h2>
+<p>These terms are intended to operate in accordance with the laws of Ghana, subject to applicable legal requirements.</p>
+
+<h2>12. Contact</h2>
+<p>For questions about these terms, visit our Contact page.</p>
+<a href="contact.html">Contact Us</a>
+
+<p style="margin-top:25px"><strong>Important:</strong> These are initial website terms and must be reviewed before the platform accepts real customers or payments.</p>
+
+</div>
+</main>
+
+<footer>
+<p>© 2026 MUTADATA OFFICIAL. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
