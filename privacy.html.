@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | MUTADATA OFFICIAL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172033;line-height:1.7}
+header{background:#071b3a;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{color:#20d6a0}
+nav a{color:white;text-decoration:none;margin:7px;font-size:14px}
+.hero{background:#0b2b57;color:white;text-align:center;padding:50px 20px}
+.hero h1{font-size:32px;margin-bottom:10px}
+.container{max-width:900px;margin:35px auto;padding:20px}
+.card{background:white;padding:28px;border-radius:12px;box-shadow:0 3px 15px #0000000c}
+h2{color:#0b2b57;margin:25px 0 10px}
+p{margin-bottom:12px}
+ul{padding-left:22px;margin-bottom:15px}
+footer{background:#071b3a;color:white;text-align:center;padding:22px;margin-top:30px}
+@media(max-width:600px){.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>MUTADATA OFFICIAL</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="bundles.html">Bundles</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="login.html">Login</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Privacy Policy</h1>
+<p>Your privacy matters to MUTADATA OFFICIAL.</p>
+</section>
+
+<main class="container">
+<div class="card">
+
+<p><strong>Last updated:</strong> 31 December 2026</p>
+
+<p>This Privacy Policy explains how MUTADATA OFFICIAL ("we", "our" or "us") intends to handle personal information when customers use our website and services.</p>
+
+<h2>1. Information We May Collect</h2>
+<p>When our services become operational, we may collect information such as:</p>
+<ul>
+<li>Customer names.</li>
+<li>Email addresses.</li>
+<li>Mobile phone numbers.</li>
+<li>Account and order information.</li>
+<li>Payment confirmation information.</li>
+<li>Messages sent to customer support.</li>
+</ul>
+
+<h2>2. How Information May Be Used</h2>
+<p>Information may be used to create and manage customer accounts, process orders, provide support, confirm payments, improve services and protect the platform against misuse.</p>
+
+<h2>3. Payment Information</h2>
+<p>Payments should only be handled through approved payment providers once our payment system is activated. Customers should not share PINs, passwords or mobile money security codes with anyone claiming to represent us.</p>
+
+<h2>4. Information Protection</h2>
+<p>We intend to use appropriate security measures to protect customer information. However, no online system can guarantee absolute security.</p>
+
+<h2>5. Sharing of Information</h2>
+<p>Customer information should only be shared where necessary to provide requested services, meet legal obligations or protect legitimate security interests. We do not intend to sell customer personal information.</p>
+
+<h2>6. Cookies and Website Data</h2>
+<p>Future versions of our platform may use cookies or similar technologies to support account sessions, website functionality and service improvements. Any such use will be explained when implemented.</p>
+
+<h2>7. Customer Rights</h2>
+<p>Customers may have rights to request access to, correction of or deletion of their personal information, subject to applicable laws and legal requirements.</p>
+
+<h2>8. Third-Party Services</h2>
+<p>Our services may connect to third-party payment providers or mobile network services. Their own privacy policies may also apply.</p>
+
+<h2>9. Changes to This Policy</h2>
+<p>We may update this Privacy Policy as our services develop. Updated versions will be published on this page.</p>
+
+<h2>10. Contact Us</h2>
+<p>For privacy-related questions, visit our Contact page.</p>
+<p><a href="contact.html">Contact MUTADATA OFFICIAL</a></p>
+
+<p><strong>Important:</strong> This is an initial policy template. It must be reviewed and updated to reflect the actual data collected, systems used and legal obligations before accepting real customer information.</p>
+
+</div>
+</main>
+
+<footer>
+<p>© 2026 MUTADATA OFFICIAL. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
