@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mudata Official - Agent Management</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+h1 { color: #075985; }
+.card {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0001;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  box-sizing: border-box;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+button {
+  background: #075985;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.delete { background: #dc2626; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 10px 5px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Mudata Official</h1>
+<h2>Agent Management</h2>
+
+<div class="card">
+<h3>Register New Agent</h3>
+
+<input id="name" placeholder="Agent full name" required>
+<input id="phone" type="tel" placeholder="Phone number" required>
+<input id="email" type="email" placeholder="Email address (optional)">
+<input id="balance" type="number" min="0" step="0.01" placeholder="Initial balance (GH₵)" value="0">
+
+<select id="status">
+<option value="Active">Active</option>
+<option value="Inactive">Inactive</option>
+</select>
+
+<button onclick="addAgent()">Register Agent</button>
+</div>
+
+<div class="card">
+<h3>Registered Agents</h3>
+<table>
+<thead>
+<tr>
+<th>Agent ID</th>
+<th>Name</th>
+<th>Phone</th>
+<th>Balance</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="agentList"></tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+let agents = JSON.parse(localStorage.getItem("mudataAgents") || "[]");
+
+function save() {
+localStorage.setItem("mudataAgents", JSON.stringify(agents));
+display();
+}
+
+function addAgent() {
+const name = document.getElementById("name").value.trim();
+const phone = document.getElementById("phone").value.trim();
+const email = document.getElementById("email").value.trim();
+const balanceInput = document.getElementById("balance").value;
+const balance = Number(balanceInput);
+const status = document.getElementById("status").value;
+
+if (!name || !phone || balanceInput === "" || !Number.isFinite(balance) || balance < 0) {
+alert("Enter a valid name, phone number and balance.");
+return;
+}
+
+if (agents.some(a => a.phone === phone)) {
+alert("This phone number is already registered.");
+return;
+}
+
+const agent = {
+id: "AG" + Date.now(),
+name,
+phone,
+email,
+balance,
+status,
+date: new Date().toLocaleDateString()
+};
+
+agents.push(agent);
+save();
+
+document.getElementById("name").value = "";
+document.getElementById("phone").value = "";
+document.getElementById("email").value = "";
+document.getElementById("balance").value = "0";
+document.getElementById("status").value = "Active";
+
+alert("Agent registered successfully!");
+}
+
+function removeAgent(id) {
+if (confirm("Delete this agent?")) {
+agents = agents.filter(a => a.id !== id);
+save();
+}
+}
+
+function display() {
+document.getElementById("agentList").innerHTML = agents.map(a => `
+<tr>
+<td>${a.id}</td>
+<td>${escapeHTML(a.name)}</td>
+<td>${escapeHTML(a.phone)}</td>
+<td>GH₵${a.balance.toFixed(2)}</td>
+<td>${a.status}</td>
+<td><button class="delete" onclick="removeAgent('${a.id}')">Delete</button></td>
+</tr>
+`).join("");
+}
+
+function escapeHTML(value) {
+return String(value).replace(/[&<>"']/g, c => ({
+'&':'&amp;', '<':'&lt;', '>':'&gt;',
+'"':'&quot;', "'":'&#39;'
+}[c]));
+}
+
+display();
+</script>
+</body>
+</html>
